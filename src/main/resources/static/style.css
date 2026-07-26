@@ -1,0 +1,22 @@
+body {
+
+    background-image: url('/sfondo.png');
+
+    background-repeat: repeat;
+
+    background-size: 500px;
+
+    background-attachment: fixed;
+
+    min-height: 100vh;
+
+}
+
+
+/* rende leggibili le pagine sopra lo sfondo */
+
+.card {
+
+    background-color: rgba(255,255,255,0.93);
+
+}

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Errore</title>
+
+
+    <link
+            href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css"
+            rel="stylesheet">
+
+
+    <link
+            href="/style.css"
+            rel="stylesheet">
+
+</head>
+
+
+<body>
+
+
+<div class="container mt-5">
+
+
+    <div class="card shadow">
+
+
+        <div class="card-header bg-danger text-white text-center">
+
+
+            <h2>
+
+                Si è verificato un errore
+
+            </h2>
+
+
+        </div>
+
+
+
+        <div class="card-body text-center">
+
+
+            <p class="lead">
+
+                La richiesta non può essere completata.
+
+            </p>
+
+
+
+            <div class="alert alert-warning"
+                 th:text="${message}">
+
+                Errore
+
+            </div>
+
+
+
+
+            <a
+                    th:href="@{/}"
+                    class="btn btn-primary">
+
+                Torna alla home
+
+            </a>
+
+
+
+        </div>
+
+
+    </div>
+
+
+</div>
+
+
+</body>
+
+
+</html>

@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <title>Giocatori</title>
+
+    <link
+            href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css"
+            rel="stylesheet">
+
+    <link
+            href="/style.css"
+            rel="stylesheet">
+
+</head>
+
+
+<body>
+
+
+<div class="container mt-5">
+
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+
+        <h1>
+            Giocatori
+        </h1>
+
+
+
+        <div sec:authorize="hasRole('ADMIN')">
+
+
+            <a
+                    th:href="@{/players/new}"
+                    class="btn btn-success">
+
+                Nuovo Giocatore
+
+            </a>
+
+
+        </div>
+
+
+    </div>
+
+
+
+    <table class="table table-striped table-bordered align-middle">
+
+
+        <thead class="table-dark">
+
+
+        <tr>
+
+            <th>ID</th>
+            <th>Nome</th>
+            <th>Cognome</th>
+            <th>Data di nascita</th>
+            <th>Ruolo</th>
+            <th>Altezza</th>
+            <th>Squadra</th>
+            <th>Azioni</th>
+
+        </tr>
+
+
+        </thead>
+
+
+
+        <tbody>
+
+
+        <tr th:each="player : ${players}">
+
+
+            <td th:text="${player.id}"></td>
+
+
+            <td th:text="${player.name}"></td>
+
+
+            <td th:text="${player.surname}"></td>
+
+
+            <td th:text="${player.birthDate}"></td>
+
+
+            <td th:text="${player.role}"></td>
+
+
+            <td th:text="${player.height} + ' m'"></td>
+
+
+            <td th:text="${player.team != null ? player.team.name : '-'}"></td>
+
+
+
+            <td>
+
+
+                <a
+                        th:href="@{/players/{id}(id=${player.id})}"
+                        class="btn btn-primary btn-sm">
+
+                    Dettaglio
+
+                </a>
+
+
+
+                <div sec:authorize="hasRole('ADMIN')"
+                     class="d-inline">
+
+
+                    <a
+                            th:href="@{/players/{id}/edit(id=${player.id})}"
+                            class="btn btn-warning btn-sm">
+
+                        Modifica
+
+                    </a>
+
+
+
+                    <form
+                            th:action="@{/players/{id}/delete(id=${player.id})}"
+                            method="post"
+                            class="d-inline"
+                            onsubmit="return confirm('Eliminare il giocatore?');">
+
+
+                        <button
+                                type="submit"
+                                class="btn btn-danger btn-sm">
+
+                            Elimina
+
+                        </button>
+
+
+                    </form>
+
+
+                </div>
+
+
+            </td>
+
+
+        </tr>
+
+
+        </tbody>
+
+
+    </table>
+
+
+
+    <!-- =========================
+         PAGINAZIONE
+         ========================= -->
+
+
+    <div class="mt-4 text-center">
+
+
+        <p>
+
+            Pagina
+
+            <strong th:text="${playerPage.number + 1}">
+            </strong>
+
+            di
+
+            <strong th:text="${playerPage.totalPages}">
+            </strong>
+
+        </p>
+
+
+
+        <div class="d-flex justify-content-center gap-2 flex-wrap">
+
+
+
+            <!-- PRECEDENTE -->
+
+
+            <a
+                    th:if="${playerPage.hasPrevious()}"
+                    th:href="@{/players(page=${playerPage.number - 1})}"
+                    class="btn btn-outline-primary">
+
+                ← Precedente
+
+            </a>
+
+
+
+
+            <!-- NUMERI PAGINA -->
+
+
+            <a
+                    th:each="i : ${#numbers.sequence(0, playerPage.totalPages - 1)}"
+                    th:href="@{/players(page=${i})}"
+                    th:text="${i + 1}"
+                    th:classappend="${i == playerPage.number} ? ' btn-dark' : ' btn-outline-secondary'"
+                    class="btn">
+
+            </a>
+
+
+
+
+            <!-- SUCCESSIVA -->
+
+
+            <a
+                    th:if="${playerPage.hasNext()}"
+                    th:href="@{/players(page=${playerPage.number + 1})}"
+                    class="btn btn-outline-primary">
+
+                Successiva →
+
+            </a>
+
+
+
+        </div>
+
+
+    </div>
+
+
+
+
+
+    <div class="mt-4 d-flex gap-2 flex-wrap">
+
+
+        <a
+                th:href="@{/tournaments}"
+                class="btn btn-secondary">
+
+            ← Torna ai Tornei
+
+        </a>
+
+
+
+        <a
+                th:href="@{/}"
+                class="btn btn-dark">
+
+            Torna alla Home
+
+        </a>
+
+
+    </div>
+
+
+</div>
+
+
+</body>
+
+</html>

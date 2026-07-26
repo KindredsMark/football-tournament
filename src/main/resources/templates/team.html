@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Football Tournament</title>
+
+    <link
+            href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css"
+            rel="stylesheet">
+
+    <link
+            href="/style.css"
+            rel="stylesheet">
+
+</head>
+
+<body>
+
+<div class="container mt-5">
+
+    <div class="card shadow">
+
+        <div class="card-header bg-dark text-white">
+
+            <h2 class="mb-0">
+
+                Dettaglio Squadra
+
+            </h2>
+
+        </div>
+
+        <div class="card-body">
+
+            <div class="row mb-3">
+
+                <div class="col-md-3 fw-bold">
+                    Nome
+                </div>
+
+                <div class="col-md-9"
+                     th:text="${team.name}">
+                </div>
+
+            </div>
+
+
+            <div class="row mb-3">
+
+                <div class="col-md-3 fw-bold">
+                    Anno di fondazione
+                </div>
+
+                <div class="col-md-9"
+                     th:text="${team.foundationYear}">
+                </div>
+
+            </div>
+
+
+            <div class="row mb-4">
+
+                <div class="col-md-3 fw-bold">
+                    Città
+                </div>
+
+                <div class="col-md-9"
+                     th:text="${team.city}">
+                </div>
+
+            </div>
+
+
+            <hr>
+
+
+            <h4 class="mb-3">
+
+                Giocatori della squadra
+
+            </h4>
+
+
+            <div
+                    th:if="${#lists.isEmpty(team.players)}"
+                    class="alert alert-info">
+
+                Nessun giocatore associato a questa squadra.
+
+            </div>
+
+
+            <table
+                    class="table table-striped"
+                    th:unless="${#lists.isEmpty(team.players)}">
+
+
+                <thead>
+
+                <tr>
+
+                    <th>Nome</th>
+                    <th>Cognome</th>
+                    <th>Ruolo</th>
+                    <th>Data di nascita</th>
+                    <th>Altezza</th>
+                    <th></th>
+
+                </tr>
+
+                </thead>
+
+
+                <tbody>
+
+
+                <tr th:each="player : ${team.players}">
+
+
+                    <td th:text="${player.name}"></td>
+
+                    <td th:text="${player.surname}"></td>
+
+                    <td th:text="${player.role}"></td>
+
+                    <td th:text="${player.birthDate}"></td>
+
+                    <td th:text="${player.height}"></td>
+
+
+                    <td>
+
+                        <a
+                                class="btn btn-sm btn-outline-primary"
+                                th:href="@{/players/{id}(id=${player.id})}">
+
+                            Dettaglio
+
+                        </a>
+
+                    </td>
+
+
+                </tr>
+
+
+                </tbody>
+
+
+            </table>
+
+
+
+            <div class="d-flex gap-2">
+
+
+
+                <div sec:authorize="hasRole('ADMIN')">
+
+
+                    <a
+                            th:href="@{/teams/{id}/edit(id=${team.id})}"
+                            class="btn btn-warning">
+
+                        Modifica
+
+                    </a>
+
+
+                </div>
+
+
+
+                <a
+                        th:href="@{/teams}"
+                        class="btn btn-secondary">
+
+                    Torna alla lista
+
+                </a>
+
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+
+</html>

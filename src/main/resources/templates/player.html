@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <title>Dettaglio Giocatore</title>
+
+    <link
+            href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css"
+            rel="stylesheet">
+
+    <link
+            href="/style.css"
+            rel="stylesheet">
+
+</head>
+
+
+<body>
+
+
+<div class="container mt-5">
+
+
+    <h1 class="mb-4">
+
+        Dettaglio Giocatore
+
+    </h1>
+
+
+
+    <div class="card shadow">
+
+
+        <div class="card-body">
+
+
+            <div class="row mb-3">
+
+
+                <div class="col-md-3 fw-bold">
+
+                    Nome
+
+                </div>
+
+
+                <div class="col-md-9"
+                     th:text="${player.name}">
+
+                </div>
+
+
+            </div>
+
+
+
+            <div class="row mb-3">
+
+
+                <div class="col-md-3 fw-bold">
+
+                    Cognome
+
+                </div>
+
+
+                <div class="col-md-9"
+                     th:text="${player.surname}">
+
+                </div>
+
+
+            </div>
+
+
+
+            <div class="row mb-3">
+
+
+                <div class="col-md-3 fw-bold">
+
+                    Data di nascita
+
+                </div>
+
+
+                <div class="col-md-9"
+                     th:text="${player.birthDate}">
+
+                </div>
+
+
+            </div>
+
+
+
+            <div class="row mb-3">
+
+
+                <div class="col-md-3 fw-bold">
+
+                    Ruolo
+
+                </div>
+
+
+                <div class="col-md-9"
+                     th:text="${player.role}">
+
+                </div>
+
+
+            </div>
+
+
+
+            <div class="row mb-3">
+
+
+                <div class="col-md-3 fw-bold">
+
+                    Altezza
+
+                </div>
+
+
+                <div class="col-md-9"
+                     th:text="${player.height} + ' m'">
+
+                </div>
+
+
+            </div>
+
+
+
+            <div class="row mb-4">
+
+
+                <div class="col-md-3 fw-bold">
+
+                    Squadra
+
+                </div>
+
+
+                <div class="col-md-9"
+                     th:text="${player.team != null ? player.team.name : '-'}">
+
+                </div>
+
+
+            </div>
+
+
+
+            <div sec:authorize="hasRole('ADMIN')">
+
+
+                <a
+                        th:href="@{/players/{id}/edit(id=${player.id})}"
+                        class="btn btn-warning">
+
+                    Modifica
+
+                </a>
+
+
+            </div>
+
+
+
+            <a
+                    th:href="@{/players}"
+                    class="btn btn-secondary">
+
+                Torna alla lista
+
+            </a>
+
+
+
+        </div>
+
+
+    </div>
+
+
+</div>
+
+
+</body>
+
+</html>
